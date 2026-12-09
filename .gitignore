@@ -1,0 +1,9 @@
+.DS_Store
+._*
+
+# Zsh 本机私有配置与运行时缓存
+zsh/config/local.zsh
+zsh/zi
+zsh/config/zi
+*.zwc
+.zcompdump*

@@ -1,0 +1,92 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# 每次提示符前空一行，保持视觉分隔
+add_newline = true
+
+format = """
+$os\
+$username\
+$hostname\
+$directory\
+$git_branch\
+$git_status\
+$git_state\
+$c\
+$cmake\
+$golang\
+$rust\
+$nodejs\
+$bun\
+$deno\
+$python\
+$java\
+$kotlin\
+$zig\
+$lua\
+$docker_context\
+$cmd_duration\
+$jobs\
+$fill\
+${custom.mise}\
+$time\
+$line_break\
+$character"""
+
+[fill]
+symbol = " "
+
+[os]
+disabled = false
+format = "[$symbol]($style) "
+style = "bold blue"
+
+[os.symbols]
+Macos = ""
+Linux = ""
+Ubuntu = ""
+Debian = ""
+Arch = ""
+Fedora = ""
+
+[directory]
+truncation_length = 3
+truncate_to_repo = true
+read_only = " 󰌾"
+
+[git_branch]
+symbol = " "
+
+[git_status]
+conflicted = "=${count}"
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇕⇡${ahead_count}⇣${behind_count}"
+untracked = "?${count}"
+stashed = "*${count}"
+modified = "!${count}"
+staged = "+${count}"
+renamed = "»${count}"
+deleted = "✘${count}"
+
+[cmd_duration]
+min_time = 2000
+format = "took [$duration]($style) "
+
+[custom.mise]
+description = "显示当前目录激活的 mise 本地工具"
+detect_files = ["mise.toml", "mise.local.toml", ".mise.toml", ".mise.local.toml"]
+detect_folders = [".mise"]
+command = '''out=$(mise ls --local --current --offline --no-header 2>/dev/null | awk '{print $1 "@" $2}' | paste -sd ' ' -); [ -n "$out" ] && printf 'mise %s ' "$out"'''
+style = "bold purple"
+format = "[($output )]($style)"
+
+[time]
+disabled = false
+format = "[$time]($style)"
+style = "dimmed white"
+time_format = "%H:%M:%S"
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
+vimcmd_symbol = "[❮](bold yellow)"
